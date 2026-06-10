@@ -3,15 +3,29 @@ from pathlib import Path
 
 class EdgeTTSModule():
     def __init__(self):
-        self.all_voices = []    
+        self.all_voices = []
+        self.all_voices_with_country_and_gender = []   
+        self.country_list = []
+        self.gender_list = []
 
     async def get_all_voices(self):
         all_voices_dict = await list_voices()
+        print(all_voices_dict)
         for voice in all_voices_dict:
             self.all_voices.append(voice['ShortName'])
+            print(voice['FriendlyName'].split(" - ")[1].split("(")[0])
+            self.country_list.append(voice['FriendlyName'].split(" - ")[1].split("(")[0])
+            self.gender_list.append(voice['Gender'])
+            country = voice['FriendlyName'].split(" - ")[1].split("(")[0]
+            gender = voice['Gender']
+            voice_name = voice['ShortName']
+            record = {"Country": country, "Gender": gender, "Voice": voice_name}
+            self.all_voices_with_country_and_gender.append(record)
+            #print(voice)
+        self.country_list = list(set(self.country_list))
+        self.gender_list = list(set(self.gender_list))
         
-        print(self.all_voices)
-        return self.all_voices
+        return self.all_voices, self.all_voices_with_country_and_gender, self.country_list, self.gender_list
     
     async def edge_tts_comunnicate(self, text, voice, path, name):
         filename = str(path / name)
