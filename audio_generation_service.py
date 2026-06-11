@@ -3,6 +3,9 @@ import asyncio
 from aiohttp import ClientResponseError
 import secrets
 import random
+import logging
+
+logger = logging.getLogger("AnkiTTS")
 
 class AudioGenerator():
     def __init__(self, edgetts, csvreader, communication_queue):
@@ -75,7 +78,11 @@ class AudioGenerator():
                 break 
             
             generated_filenames.append(f"[sound:{filename}]")
-            self.communication_queue.put({"type": "progress", "value": (count+1)/len(data)})
+            if (count+1)/len(data) == 1:
+                self.communication_queue.put({"type": "done", "value": (count+1)/len(data)})
+            else:
+                self.communication_queue.put({"type": "progress", "value": (count+1)/len(data)})
+
             self.communication_queue.put({"type": "log", "text": f"Pobrano {count+1}"})
 
             if count % 40 == 0 and count > 0:

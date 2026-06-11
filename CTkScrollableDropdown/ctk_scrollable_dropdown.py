@@ -194,7 +194,7 @@ class CTkScrollableDropdown(customtkinter.CTkToplevel):
             self.widgets[self.i].pack(fill="x", pady=2, padx=(self.padding, 0))
             self.i+=1
  
-        self.hide = False
+        #self.hide = False
             
     def destroy_popup(self):
         self.destroy()
@@ -330,7 +330,11 @@ class CTkScrollableDropdown(customtkinter.CTkToplevel):
             self.button_num = len(self.values)
             for key in self.widgets.keys():
                 self.widgets[key].destroy()
+            self.widgets = {} 
+            self.i = 0         
             self._init_buttons()
+            self.withdraw()    
+            self.hide = True
  
         if "image_values" in kwargs:
             self.image_values = kwargs.pop("image_values")
